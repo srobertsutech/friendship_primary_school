@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!--
+  CIT2011 Web Programming - Group Assignment
+  School: Friendship Primary School, Fairfield Road, Spanish Town P.O., St. Catherine, Jamaica
+
+  Group Members (Full Name | ID Number | Lab Day & Time):
+1. Shanique Roberts        | 2102758 | Friday 7-9PM
+2. Matthew-Earle Ellington | 2004981 | Friday 7-9PM
+3. Britney Reid            | 2109186 | Friday 7-9PM
+4. Aaron Samuels           | 2102043 | Friday 7-9PM
+5. Jasmin Nelson           | 2303868 | Friday 7-9PM
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Friendship Primary School | Login</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="auth-page">
+
+  <!-- Top header with school name, address, and navigation -->
+  <header class="header">
+    <div class="container header-row">
+      <div>
+        <h1>Friendship Primary School</h1>
+        <p>Fairfield Road, Spanish Town P.O., St. Catherine, Jamaica</p>
+      </div>
+
+      <div class="nav-group">
+        <nav class="nav">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="login.html">Portal Login</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Login card -->
+  <main class="auth-main">
+    <section class="box auth-card">
+      <h2>Portal Login</h2>
+      <p>Sign in with your username and password.</p>
+
+      <!-- Enter login details -->
+	  <!-- Pressing Enter submits the form and calls login() from auth.js -->
+      <form id="loginForm" onsubmit="event.preventDefault(); login();">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter your username" autocomplete="username" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required>
+
+        <button type="submit">Login</button>
+      </form>
+		
+      <p class="auth-switch">Don't have an account? <a href="register.html">Register here</a></p>
+      <p class="auth-switch"><a href="index.html">&larr; Back to Home</a></p>
+    </section>
+  </main>
+
+  <!-- Footer-->
+  <footer class="footer">
+    <div class="container">
+      <p>Friendship Primary School | Fairfield Road, Spanish Town P.O., St. Catherine, Jamaica</p>
+      <p>Tel: (876) 981-2037 | (876) 850-6713</p>
+    </div>
+  </footer>
+
+  <script src="../js/auth.js"></script>
+
+</body>
+</html>

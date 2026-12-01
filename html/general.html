@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!--
+  CIT2011 Web Programming - Group Assignment
+  School: Friendship Primary School, Fairfield Road, Spanish Town P.O., St. Catherine, Jamaica
+
+  Group Members (Full Name | ID Number | Lab Day & Time):
+1. Shanique Roberts        | 2102758 | Friday 7-9PM
+2. Matthew-Earle Ellington | 2004981 | Friday 7-9PM
+3. Britney Reid            | 2109186 | Friday 7-9PM
+4. Aaron Samuels           | 2102043 | Friday 7-9PM
+5. Jasmin Nelson           | 2303868 | Friday 7-9PM
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../css/style.css">
+  <title>School Records - General Viewer</title>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Friendship Primary School</h1>
+      <nav>
+        <span id="userName"></span>
+        <button onclick="logoutButton()">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Universal search and report filters -->
+    <section class="box">
+      <h2>Universal Search</h2>
+      <label for="searchInput">Search by student ID or name</label>
+      <input type="text" id="searchInput" oninput="showResults()">
+
+      <label for="filterGrade">Filter by Grade</label>
+      <select id="filterGrade" onchange="showResults()">
+        <option value="">All Grades</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+
+      </select>
+
+      <label for="filterSemester">Filter by Semester</label>
+      <select id="filterSemester" onchange="showResults()">
+        <option value="">All Semesters</option>
+        <option value="1">Semester 1</option>
+        <option value="2">Semester 2</option>
+        <option value="3">Semester 3</option>
+      </select>
+
+      <button onclick="clearFilters()">Clear</button>
+    </section>
+
+    <section class="box">
+      <h2>Report Summary</h2>
+      <div id="summaryArea"></div>
+    </section>
+
+    <section class="box">
+      <h2>Students</h2>
+      <div id="resultsArea"></div>
+    </section>
+
+    <section class="box">
+      <h2>Student Statement</h2>
+      <div id="detailsArea"><p>Select a student and press View.</p></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Friendship Primary School, Fairfield Road, Spanish Town P.O., St. Catherine, Jamaica</p>
+  </footer>
+
+  <script src="../js/validgen.js"></script>
+  <script src="../js/general.js"></script>
+
+</body>
+</html>

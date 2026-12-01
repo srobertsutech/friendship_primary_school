@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!--
+  CIT2011 Web Programming - Group Assignment
+  School: Friendship Primary School, Fairfield Road, Spanish Town P.O., St. Catherine, Jamaica
+
+  Group Members (Full Name | ID Number | Lab Day & Time):
+1. Shanique Roberts        | 2102758 | Friday 7-9PM
+2. Matthew-Earle Ellington | 2004981 | Friday 7-9PM
+3. Britney Reid            | 2109186 | Friday 7-9PM
+4. Aaron Samuels           | 2102043 | Friday 7-9PM
+5. Jasmin Nelson           | 2303868 | Friday 7-9PM
+-->
+<html lang="en">
+<head>
+  <!-- Character set for text -->
+  <meta charset="UTF-8">
+  <!-- Viewport setting for mobile and desktop screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Friendship Primary School | About Us</title>
+  <!-- Link to external CSS file -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Top header with school name, address, and navigation -->
+  <header class="header">
+    <div class="container header-row">
+      <div>
+        <h1>Friendship Primary School</h1>
+        <p>Fairfield Road, Spanish Town P.O., St. Catherine, Jamaica</p>
+      </div>
+
+      <div class="nav-group">
+        <nav class="nav">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="login.html">Portal Login</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main content on the About Us page -->
+  <main class="container">
+
+    <!-- History and accomplishments in a 2-column CSS Grid -->
+    <section class="grid-2">
+      <!-- School history and operational details -->
+      <article class="box">
+        <h2>School History</h2>
+        <p>
+          Friendship Primary School is located on Fairfield Road in Spanish Town P.O.,
+          St. Catherine, Jamaica.
+        </p>
+        <ul>
+          <li>Operates on a shift system serving about 1,900 students.</li>
+          <li>Supported by approximately 59 teachers.</li>
+          <li>Offers core foundational academics and extracurricular activities.</li>
+        </ul>
+      </article>
+
+      <!-- School accomplishments and TVJ Junior Schools' Challenge Quiz highlight -->
+      <article class="box">
+        <h2>Accomplishments</h2>
+        <p>
+          In a thrilling finale of TVJ's Junior Schools' Challenge Quiz, Friendship
+          Primary of Spanish Town, St. Catherine defeated Creative Kids Learning Academy
+          of St. Andrew 25-16.
+        </p>
+        <!-- Accomplishment photo from the images folder -->
+        <img
+          src="../images/friendship_junior_schools_challenge_quiz.jpeg"
+          alt="Friendship Primary School TVJ Junior Schools Challenge Quiz accomplishment"
+          class="school-photo">
+      </article>
+    </section>
+
+    <!-- Table of teachers and their assigned subjects -->
+    <section class="box">
+      <h2>Teachers and Assigned Subjects</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Teacher Name</th>
+            <th>Assigned Subject</th>
+            <th>Shift</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Shanique Roberts</td>
+            <td>English Language</td>
+            <td>Morning</td>
+          </tr>
+          <tr>
+            <td>Matthew-Earle Ellington</td>
+            <td>Physical Education</td>
+            <td>Morning</td>
+          </tr>
+          <tr>
+            <td>Britney Reid</td>
+            <td>Science</td>
+            <td>Afternoon</td>
+          </tr>
+          <tr>
+            <td>Aaron Samuels</td>
+            <td>Social Studies</td>
+            <td>Afternoon</td>
+          </tr>
+          <tr>
+            <td>Jasmin Nelson</td>
+            <td>Mathematics</td>
+            <td>Morning</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <!-- Footer at the bottom of the page -->
+  <footer class="footer">
+    <div class="container">
+      <p>Friendship Primary School | Fairfield Road, Spanish Town P.O., St. Catherine, Jamaica</p>
+      <p>Tel: (876) 981-2037 | (876) 850-6713</p>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!--
+  CIT2011 Web Programming - Group Assignment
+  School: Friendship Primary School, Fairfield Road, Spanish Town P.O., St. Catherine, Jamaica
+
+  Group Members (Full Name | ID Number | Lab Day & Time):
+1. Shanique Roberts        | 2102758 | Friday 7-9PM
+2. Matthew-Earle Ellington | 2004981 | Friday 7-9PM
+3. Britney Reid            | 2109186 | Friday 7-9PM
+4. Aaron Samuels           | 2102043 | Friday 7-9PM
+5. Jasmin Nelson           | 2303868 | Friday 7-9PM
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../css/style.css">
+  <title>Academic Matrix - Administration</title>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Friendship Primary School</h1>
+      <nav>
+        <a href="admin.html">Student Registry</a>
+        <a href="financial.html">Financial Administration</a>
+        <button onclick="logoutButton()">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="box">
+      <h2>Academic Matrix</h2>
+      <p>Enter marks out of 100. Weighting: Assignment 30%, Test 30%, Exam 40%.</p>
+      <p id="message"></p>
+
+      <div class="toolbar">
+        <div class="toolbar-field">
+          <label for="subjectSelect">Subject</label>
+          <select id="subjectSelect" onchange="loadGrid()">
+            <option value="">-- Choose a subject --</option>
+            <option>Mathematics</option>
+            <option>English Language</option>
+            <option>Science</option>
+            <option>Social Studies</option>
+            <option>Information Technology</option>
+            <option>Physical Education</option>
+          </select>
+        </div>
+        <div class="toolbar-field">
+          <label for="searchStudent">Search by ID or Name</label>
+          <input type="text" id="searchStudent" oninput="loadGrid()">
+        </div>
+      </div>
+    </section>
+
+    <section class="box">
+      <table class="table" id="gradeTable">
+        <thead>
+          <tr>
+            <th>ID</th><th>Name</th><th>Assignment</th><th>Test</th><th>Exam</th>
+            <th>Final %</th><th>Grade</th><th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="gradeBody"></tbody>
+      </table>
+      <div class="form-actions">
+        <button onclick="saveGrid()" class="btn-primary">Save Grades</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Friendship Primary School, Fairfield Road, Spanish Town P.O., St. Catherine, Jamaica</p>
+  </footer>
+
+  <script src="../js/validadmin.js"></script>
+  <script src="../js/grades.js"></script>
+
+</body>
+</html>

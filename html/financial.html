@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!--
+  CIT2011 Web Programming - Group Assignment
+  School: Friendship Primary School, Fairfield Road, Spanish Town P.O., St. Catherine, Jamaica
+
+  Group Members (Full Name | ID Number | Lab Day & Time):
+1. Shanique Roberts        | 2102758 | Friday 7-9PM
+2. Matthew-Earle Ellington | 2004981 | Friday 7-9PM
+3. Britney Reid            | 2109186 | Friday 7-9PM
+4. Aaron Samuels           | 2102043 | Friday 7-9PM
+5. Jasmin Nelson           | 2303868 | Friday 7-9PM
+-->
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../css/style.css">
+
+<title>Student Financial Records</title>
+</head>
+
+<body>
+<h1>Friendship Primary School</h1>
+<h2>Student Financial Records</h2>
+
+<header>
+    <div>
+      <nav>
+        <button onclick="logoutButton()">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+<main>
+  <section class="grid-2">
+    <!-- THE FORM FOR ADDING A STUDENTS INFO -->
+    <article class="box">
+      <h2>Add Student</h2>
+      <form id="studentForm">
+        <label for="studentId">Student ID:</label>
+        <input type="text" id="studentId" required>
+        <label for="studentFees">Total Fees (JMD):</label>
+        <input type="number" id="studentFees" min="1" required>
+        <button type="submit" class="btn-primary">Add Student</button>
+      </form>
+    </article>
+
+    <!-- THE FORM FOR RECORDING PAYMENTS -->
+    <article class="box">
+      <h2>Record a Payment</h2>
+      <form id="paymentForm">
+        <label for="paymentId">Student ID:</label>
+        <input type="text" id="paymentId" required>
+        <label for="paymentAmount">Payment Amount (J$):</label>
+        <input type="number" id="paymentAmount" min="1" required>
+        <button type="submit" class="btn-primary">Save Payment</button>
+      </form>
+    </article>
+  </section>
+
+  <!-- STUDENT FINANCIAL INFO TABLE -->
+  <section class="box">
+    <h2>Financial Records</h2>
+    <!-- TO SEARCH BY STUDENT ID, NAME OR GRADE -->
+    <div class="toolbar">
+      <div class="toolbar-field">
+        <label for="search">Search Records</label>
+        <input type="text" id="search" placeholder="Enter student ID, name or grade">
+      </div>
+      <div class="form-actions">
+        <button onclick="showRecords()">Search</button>
+        <button onclick="clearSearch()">Show All</button>
+      </div>
+    </div>
+    <table border="1"> <thead>
+    <tr> <th>Student ID</th> <th>Name</th> <th>Grade</th> <th>Total Fees</th> <th>Amount Paid</th> <th>Balance</th> <th>Status</th> <th>Report</th> </tr>
+    </thead> <tbody id="studentTable"></tbody> </table>
+  </section>
+
+  <section class="grid-2">
+    <!-- FINANCIAL RECORDS SUMMARY -->
+    <article class="box">
+      <h2>Financial Summary</h2>
+      <p>Total Students: <span id="totalStudents">0</span></p>
+      <p>Total Collected: J$<span id="totalCollected">0</span></p>
+      <p>Total Outstanding: J$<span id="totalOutstanding">0</span></p>
+    </article>
+
+    <!-- PAYMENT TRANSACTIONS TABLE -->
+    <article class="box">
+      <h2>Payment Transactions</h2>
+      <table border="1"> <thead>
+      <tr> <th>Student ID</th> <th>Amount Paid</th> <th>Date</th> </tr>
+      </thead> <tbody id="transactionTable"></tbody> </table>
+    </article>
+  </section>
+</main>
+
+<script src="../js/validadmin.js"></script>
+  <script src="../js/financial.js"></script>
+</body>
+</html>

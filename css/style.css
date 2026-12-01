@@ -1,0 +1,619 @@
+/*
+  CIT2011 Web Programming - Group Assignment
+  School: Friendship Primary School, Fairfield Road, Spanish Town P.O., St. Catherine, Jamaica
+
+  Group Members (Full Name | ID Number | Lab Day & Time):
+1. Shanique Roberts        | 2102758 | Friday 7-9PM
+2. Matthew-Earle Ellington | 2004981 | Friday 7-9PM
+3. Britney Reid            | 2109186 | Friday 7-9PM
+4. Aaron Samuels           | 2102043 | Friday 7-9PM
+5. Jasmin Nelson           | 2303868 | Friday 7-9PM
+*/
+
+/* VARIABLES */
+:root {
+  /* Colour palette to match the school and uniform*/
+  --color-page: #e8f1fb;
+  --color-navy: #0b2d5b;
+  --color-navy-light: #16447e;
+  --color-blue: #2b6cb0;
+  --color-sky: #63b3ed;
+  --color-sky-border: #90cdf4;
+  --color-sky-soft: #bee3f8;
+  --color-line: #b8d4f0;
+  --color-row: #f2f7fd;
+  --color-text: #102a43;
+  --color-white: #ffffff;
+  --color-header-text: #d6e8fa;
+
+  /* Spacing scale */
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+
+  /* Fluid typography */
+  --font-body: clamp(1rem, 0.95rem + 0.2vw, 1.075rem);
+  --font-h2: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  --font-h3: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+
+  --radius: 6px;
+  --shadow: 0 2px 8px rgba(11, 45, 91, 0.12);
+
+  /* Keeps page content centred */
+  --gutter: max(1rem, calc((100vw - 68rem) / 2));
+}
+
+/* Body css */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding-inline: var(--gutter);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: var(--font-body);
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-page);
+}
+
+:is(h1, h2, h3, h4) {
+  line-height: 1.2;
+  margin-block: var(--space-m);
+  color: var(--color-navy);
+}
+
+h1 { font-size: var(--font-h2); }
+h2 { font-size: var(--font-h2); }
+h3 { font-size: var(--font-h3); }
+
+p { margin-block: 0 var(--space-m); }
+
+a { color: var(--color-blue); }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  margin-block: var(--space-l);
+}
+
+/* Focus ring for keyboard users */
+:is(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+
+/* Container used on the public pages */
+.container {
+  width: 100%;
+}
+
+/* Navy top bar and footer */
+header,
+footer {
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  color: var(--color-white);
+  background-color: var(--color-navy);
+}
+
+header {
+  padding-block: var(--space-m);
+  border-bottom: 4px solid var(--color-sky);
+}
+
+footer {
+  margin-top: var(--space-l);
+  padding-block: var(--space-m);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+footer p {
+  margin: 0.25rem 0;
+}
+
+/* Use Flexbox to place school title on the left and navigation on the right */
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+}
+
+header h1 {
+  margin: 0;
+  color: var(--color-white);
+}
+
+header p {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--color-header-text);
+}
+
+main {
+  padding-block: var(--space-l);
+}
+
+/* Add school name and page title to the top bar of Admin, financial, teacher pages */
+body > h1:first-child,
+body > h1:first-child + h2 {
+  margin: 0 calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  background-color: var(--color-navy);
+}
+
+body > h1:first-child {
+  padding-top: var(--space-m);
+  padding-bottom: 0.25rem;
+  color: var(--color-white);
+}
+
+body > h1:first-child + h2 {
+  padding-bottom: 0;
+  font-size: var(--font-h3);
+  color: var(--color-header-text);
+}
+
+body > h1:first-child + h2 + header {
+  padding-top: var(--space-s);
+}
+
+/* Section headings for Admin, financial, teacher pages  */
+body > h3,
+main > h2 {
+  margin-top: var(--space-l);
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--color-sky);
+}
+
+/* Navigation */
+nav,
+.nav,
+.nav-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+nav a {
+  padding: 6px 12px;
+  color: var(--color-white);
+  text-decoration: none;
+  border-radius: 4px;
+  background-color: var(--color-navy-light);
+}
+
+nav a:hover {
+  background-color: var(--color-blue);
+}
+
+/* Login */
+#NoUser,
+#UserPresent {
+  display: flex;
+  gap: var(--space-s);
+}
+
+/* Grid layouts for multi-column sections */
+.grid-3,
+.grid-2 {
+  display: grid;
+  gap: var(--space-m);
+  margin-block: var(--space-m);
+}
+
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+.grid-3 .box,
+.grid-2 .box {
+  margin: 0;
+}
+
+/* CARDS */
+.box,
+.card,
+#entrySection {
+  padding: var(--space-l);
+  margin-block: var(--space-m);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.box h2,
+.card h4 {
+  margin-top: 0;
+}
+
+/* Lists inside cards */
+.box ul {
+  margin: 0 0 var(--space-m);
+  padding: 0;
+  list-style: none;
+}
+
+.box li {
+  margin-bottom: 0.6rem;
+  padding: 0.6rem 1rem;
+  background-color: var(--color-row);
+  border-left: 4px solid var(--color-sky);
+  border-radius: 4px;
+}
+
+.box li::before {
+  content: "\2713";
+  margin-right: 0.75rem;
+  font-weight: bold;
+  color: var(--color-blue);
+}
+
+/* School and accomplishment images */
+.school-photo {
+  display: block;
+  width: 100%;
+  height: clamp(12rem, 35vw, 22rem);
+  margin-block: var(--space-m);
+  object-fit: cover;
+  border: 2px solid var(--color-sky-border);
+  border-radius: var(--radius);
+}
+
+/* 5. BUTTONS */
+button,
+.btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--color-sky-border);
+  border-radius: 4px;
+  font: inherit;
+  font-weight: bold;
+  color: var(--color-navy);
+  background-color: var(--color-sky-soft);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button:hover,
+.btn:hover {
+  background-color: var(--color-sky-border);
+}
+
+/* Smaller buttons for table rows */
+td button {
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+td button + button {
+  margin-left: 0.25rem;
+}
+
+.btn-primary {
+  color: var(--color-white);
+  background-color: var(--color-navy);
+  border-color: var(--color-navy);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-navy-light);
+}
+
+.btn-danger {
+  color: #9b2c2c;
+  background-color: #fed7d7;
+  border-color: #feb2b2;
+}
+
+.btn-danger:hover {
+  background-color: #feb2b2;
+}
+
+/* FORMS */
+
+/* Label on the left, field on the right */
+form {
+  display: grid;
+  grid-template-columns: minmax(9rem, 14rem) 1fr;
+  align-items: center;
+  gap: var(--space-s) var(--space-m);
+  max-width: 46rem;
+  margin-block: var(--space-m);
+  padding: var(--space-l);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Forms already inside a card do not get a second card */
+.box form {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+form button {
+  grid-column: 2;
+  justify-self: start;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  color: var(--color-navy);
+}
+
+:is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  margin-block: 0.25rem var(--space-s);
+  padding: 8px 10px;
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-sky-border);
+  border-radius: 4px;
+}
+
+form :is(input, select, textarea) {
+  max-width: none;
+  margin: 0;
+}
+
+textarea {
+  resize: vertical;
+}
+
+::placeholder {
+  color: #6b7f95;
+}
+
+/* Contact form groups and buttons */
+.contact-form {
+  grid-template-columns: 1fr;
+  max-width: 40rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin-top: var(--space-s);
+  grid-column: 1 / -1;
+}
+
+.form-columns {
+  grid-template-columns: minmax(7rem, auto) 1fr minmax(7rem, auto) 1fr;
+  gap: var(--space-m);
+  max-width: none;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-m);
+  margin-bottom: var(--space-m);
+}
+
+.toolbar-field {
+  display: flex;
+  flex: 1 1 14rem;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.toolbar-field :is(input, select) {
+  height: 2.75rem;
+  max-width: none;
+  margin: 0;
+}
+
+.box > table:first-child {
+  margin-top: 0;
+}
+
+.toolbar .form-actions {
+  margin-top: 0;
+}
+
+/* Highlight invalid fields once the user has typed in them */
+:is(input, select, textarea):user-invalid {
+  border-color: #c53030;
+}
+
+/* Status and feedback messages */
+#message,
+.error {
+  min-height: 1.4em;
+  color: var(--color-navy-light);
+  font-weight: bold;
+}
+
+.error {
+  color: #c53030;
+  font-size: 0.85rem;
+}
+
+/* 7. TABLES */
+table,
+.table {
+  width: 100%;
+  margin-block: var(--space-m);
+  border-collapse: collapse;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-line);
+}
+
+th,
+td {
+  padding: 9px;
+  text-align: left;
+  border: 1px solid var(--color-line);
+}
+
+th {
+  color: var(--color-white);
+  background-color: var(--color-navy);
+}
+
+tbody tr:nth-child(even),
+.table tr:nth-child(even) {
+  background-color: var(--color-row);
+}
+
+tbody tr:hover {
+  background-color: #e1eefb;
+}
+
+/* Number inputs inside grade tables fill their cell */
+td input {
+  max-width: none;
+  min-width: 4.5rem;
+  margin: 0;
+}
+
+/* LOGIN AND REGISTER  */
+.auth-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+
+.auth-card {
+  width: min(100%, 28rem);
+  margin: 0;
+}
+
+.auth-card form {
+  grid-template-columns: 1fr;
+}
+
+.auth-card form button {
+  grid-column: 1;
+  justify-self: stretch;
+  margin-top: var(--space-s);
+  padding: 10px 14px;
+  color: var(--color-white);
+  background-color: var(--color-navy);
+  border-color: var(--color-navy);
+}
+
+.auth-card form button:hover {
+  background-color: var(--color-navy-light);
+}
+
+.auth-switch {
+  margin: var(--space-m) 0 0;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* RESPONSIVE */
+
+/* Tablet */
+@media (max-width: 64rem) {
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 48rem) {
+  .header-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .grid-3,
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .box,
+  .card,
+  #entrySection {
+    padding: var(--space-m);
+  }
+
+  /* Wide tables scroll sideways instead of breaking the page */
+  table,
+  .table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  form,
+  .form-columns {
+    grid-template-columns: 1fr;
+    max-width: none;
+    padding: var(--space-m);
+  }
+
+  .box form {
+    padding: 0;
+  }
+
+  form button {
+    grid-column: 1;
+  }
+}
+
+/* Report cards*/
+@media print {
+  body {
+    color: #000;
+    background: #fff;
+  }
+
+  header,
+  footer,
+  nav,
+  hr,
+  button,
+  #entrySection,
+  #teacherName,
+  body > h1,
+  body > h2 {
+    display: none;
+  }
+
+  .card {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #000;
+  }
+
+  table,
+  th,
+  td {
+    color: #000;
+    background: #fff;
+    border: 1px solid #000;
+  }
+}

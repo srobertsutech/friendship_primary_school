@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!--
+  CIT2011 Web Programming - Group Assignment
+  School: Friendship Primary School, Fairfield Road, Spanish Town P.O., St. Catherine, Jamaica
+
+  Group Members (Full Name | ID Number | Lab Day & Time):
+1. Shanique Roberts        | 2102758 | Friday 7-9PM
+2. Matthew-Earle Ellington | 2004981 | Friday 7-9PM
+3. Britney Reid            | 2109186 | Friday 7-9PM
+4. Aaron Samuels           | 2102043 | Friday 7-9PM
+5. Jasmin Nelson           | 2303868 | Friday 7-9PM
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Friendship Primary School | Contact Us</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-row">
+      <div>
+        <h1>Friendship Primary School</h1>
+        <p>Fairfield Road, Spanish Town P.O., St. Catherine, Jamaica</p>
+      </div>
+
+      <div class="nav-group">
+        <nav class="nav">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="login.html">Portal Login</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="box">
+      <h2>Contact Information</h2>
+      <p><strong>Address:</strong> Fairfield Road, Spanish Town P.O., St. Catherine, Jamaica</p>
+      <p><strong>Phone 1:</strong> (876) 981-2037</p>
+      <p><strong>Phone 2:</strong> (876) 850-6713</p>
+    </section>
+
+    <section class="box">
+      <h2>Send a Message</h2>
+      <form id="contactForm" class="contact-form">
+        <div class="form-group">
+          <label for="fullName">Full Name:</label>
+          <input type="text" id="fullName" name="fullName" minlength="2" maxlength="80" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address:</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number:</label>
+          <input type="tel" id="phone" name="phone" minlength="7" maxlength="15" required>
+        </div>
+
+        <div class="form-group">
+          <label for="subject">Subject:</label>
+          <select id="subject" name="subject" required>
+            <option value="">-- Select a subject --</option>
+            <option value="admissions">Admissions</option>
+            <option value="academics">Academics &amp; Curriculum</option>
+            <option value="general">General Inquiry</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message:</label>
+          <textarea id="message" name="message" rows="5" minlength="10" maxlength="1000" required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit">Submit</button>
+          <button type="reset">Clear</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Friendship Primary School | Fairfield Road, Spanish Town P.O., St. Catherine, Jamaica</p>
+      <p>Tel: (876) 981-2037 | (876) 850-6713</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      alert("Message has been sent!");
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>

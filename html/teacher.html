@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!--
+  CIT2011 Web Programming - Group Assignment
+  School: Friendship Primary School, Fairfield Road, Spanish Town P.O., St. Catherine, Jamaica
+
+  Group Members (Full Name | ID Number | Lab Day & Time):
+1. Shanique Roberts        | 2102758 | Friday 7-9PM
+2. Matthew-Earle Ellington | 2004981 | Friday 7-9PM
+3. Britney Reid            | 2109186 | Friday 7-9PM
+4. Aaron Samuels           | 2102043 | Friday 7-9PM
+5. Jasmin Nelson           | 2303868 | Friday 7-9PM
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="../css/style.css">
+    <title>Teacher Page</title>
+</head>
+<body>
+
+<h1>Friendship Primary School</h1>
+<h2>Student Financial Records</h2>
+
+  <header>
+    <div>
+      <nav>
+        <button onclick="logoutButton()">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <h2>Welcome to the Teacher Page</h2>
+  <p id="teacherName"></p>
+
+  <hr>
+
+  <div id="entrySection">
+    <h3>Grade Entry</h3>
+         <label for="subjectSelect">Select your subject:</label>
+       <select id="subjectSelect" onchange="loadGradeTable()">
+      <option value="">-- Choose a subject --</option>
+        <option>Mathematics</option>
+      <option>English Language</option>
+       <option>Science</option>
+      <option>Social Studies</option>
+       <option>Information Technology</option>
+      <option>Physical Education</option>
+    </select>
+
+    <p>Enter marks out of 100. Weighting: Assignment 30%, Test 30%, Exam 40%.</p>
+
+    <table id="gradeTable">
+        <thead>
+        <tr>
+          <th>Student ID</th>
+          <th>Student Name</th>
+            <th>Assignment</th>
+           <th>Test</th>
+          <th>Exam</th>
+           <th>Final %</th>
+          <th>Grade</th>
+         </tr>
+         </thead>
+      <tbody id="gradeBody"></tbody>
+    </table>
+
+    <div class="form-actions">
+      <button onclick="saveGrades()" class="btn-primary">Save Grades</button>
+      <button onclick="generateReports()">Generate Report Cards</button>
+    </div>
+    <p id="message"></p>
+  </div>
+
+  <hr>
+
+  <h3>Report Cards</h3>
+   <button onclick="window.print()">Print Report Cards</button>
+  <div id="reportArea"></div>
+
+  <script src="../js/validteach.js"></script>
+  <script src="../js/teacher.js"></script>
+
+</body>
+</html>

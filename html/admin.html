@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!--
+  CIT2011 Web Programming - Group Assignment
+  School: Friendship Primary School, Fairfield Road, Spanish Town P.O., St. Catherine, Jamaica
+
+  Group Members (Full Name | ID Number | Lab Day & Time):
+1. Shanique Roberts        | 2102758 | Friday 7-9PM
+2. Matthew-Earle Ellington | 2004981 | Friday 7-9PM
+3. Britney Reid            | 2109186 | Friday 7-9PM
+4. Aaron Samuels           | 2102043 | Friday 7-9PM
+5. Jasmin Nelson           | 2303868 | Friday 7-9PM
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registry - Administration</title>
+
+	<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<h1>Friendship Primary School</h1>
+<h2>Administrator Dashboard</h2>
+<header>
+    <div>
+      <nav>
+        <button onclick="logoutButton()">Logout</button>
+        <button onclick="toFinance()">Financial Administration</button>
+		<button onclick="window.location.href='grades.html'">Academic Matrix</button>
+      </nav>
+    </div>
+  </header>
+
+    <main>
+        <section class="box">
+            <h2>Student Registry</h2>
+            <p id="message"></p>
+            <form id="studentForm" class="form-columns">
+                <label for="studentId">Student ID</label>
+                <input type="text" id="studentId" required maxlength="20">
+
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" required maxlength="50">
+
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" required maxlength="50">
+
+                <label for="dateOfBirth">Date of Birth</label>
+                <input type="date" id="dateOfBirth" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+
+                <label for="gradeLevel">Grade Level</label>
+                <select id="gradeLevel" required>
+                    <option value="">Select Grade</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+
+                </select>
+
+                <label for="semester">Semester</label>
+                <select id="semester" required>
+                    <option value="">Select Semester</option>
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                </select>
+
+                <label for="status">Enrollment Status</label>
+                <select id="status" required>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+
+                <div class="form-actions">
+                    <button type="submit" id="saveButton" class="btn-primary">Register Student</button>
+                    <button type="button" onclick="clearForm()">Clear Form</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="box">
+            <h2>Registered Students</h2>
+            <div class="toolbar">
+                <div class="toolbar-field">
+                    <label for="searchStudent">Search by ID or Name</label>
+                    <input type="text" id="searchStudent" oninput="displayStudents()">
+                </div>
+                <div class="toolbar-field">
+                    <label for="filterSemester">Filter by Semester</label>
+                    <select id="filterSemester" onchange="displayStudents()">
+                        <option value="">All Semesters</option>
+                        <option value="1">Semester 1</option>
+                        <option value="2">Semester 2</option>
+                        <option value="3">Semester 3</option>
+                    </select>
+                </div>
+            </div>
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>ID</th><th>First Name</th><th>Last Name</th><th>Date of Birth</th>
+                        <th>Email</th><th>Grade</th><th>Semester</th><th>Status</th><th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTable"></tbody>
+            </table>
+        </section>
+    </main>
+    <script src="../js/validadmin.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>
